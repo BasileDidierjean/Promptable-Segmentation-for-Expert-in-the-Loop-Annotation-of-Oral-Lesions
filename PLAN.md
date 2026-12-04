@@ -22,7 +22,7 @@ Each section has the same shape: a bit of text before (what we do and why), the 
 - [ ] **6. Boxes**: box made from the real mask. **Result 1: SAM vs MedSAM with a box, per class**
 - [ ] **7. Clicks**: first click in the middle of the lesion, then in the biggest mistake, 10 clicks max. **Result 2: SAM vs MedSAM with clicks, per class, and the curve of clicks needed to reach Dice 0.8**
 
-### Part 2 (Person 2)
+### Part 2 (Vakaramoko)
 
 - [ ] **8. Uncertainty**: move the box a little 10 times and see how much the mask changes. **Result 3: are the uncertain masks really the bad ones?** Spearman, AUROC for Dice under 0.8, and how many bad masks we catch if the expert checks the 20% most uncertain. Compare with the confidence SAM already gives
 - [ ] **9. Failure cases**: by lesion size, class and diagnosis, with examples. OSF is spread out everywhere so it will probably be hard
@@ -32,7 +32,7 @@ Each section has the same shape: a bit of text before (what we do and why), the 
 
 ## Report, README and slides
 
-| | Basile | Person 2 |
+| | Basile | Vakaramoko |
 |---|---|---|
 | Report | Introduction, methods and results for data, boxes and clicks | Methods and results for uncertainty, failures and fine-tuning, discussion, limitations |
 | README | Install, get the data, run part 1 | Run part 2 and the demo |
