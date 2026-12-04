@@ -12,7 +12,7 @@ Course project A, 2 people.
 
 ## Where to look
 
-- [PLAN.md](PLAN.md): who does what, and when
+- [PLAN.md](PLAN.md): who does what
 - [data/README.md](data/README.md): how to get the data, the classes, and the traps in the files
 
 ## Status

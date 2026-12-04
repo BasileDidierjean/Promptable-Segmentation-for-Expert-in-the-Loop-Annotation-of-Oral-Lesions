@@ -1,59 +1,56 @@
 # Plan
 
-We have until Monday 14 December and we are 2, so we only do the minimum from the brief. The demo is a bonus. No fine-tuning.
+We are 2, so the code is cut in two halves. Everything is in one notebook, `oral_lesions.ipynb`, and each step is explained in it.
 
-Person 1 does the beginning and Person 2 does the end. **Who is who: to decide.**
+## What we hand in
 
-## Person 1: data and boxes
+- [ ] A short report: introduction, methods, results, discussion, limitations
+- [ ] The code in this repo, with a README that explains how to get the same results
+- [ ] A 10-minute presentation, including what the results mean for a tool where the expert checks the masks
 
-- [ ] Table of all lesions: class, patient, box, split
-- [ ] Split by patient, 60% train and 40% test, same class balance. We train nothing, "train" is only for picking settings
-- [ ] Outline to mask, photos at 1024 px on the long side
-- [ ] Metrics: Dice, IoU, HD95 for the border, with confidence intervals by patient
-- [ ] Load SAM and MedSAM, save the image embeddings so the next runs are fast
-- [ ] **Result 1: SAM vs MedSAM with a box, per class**
-- [ ] Report: intro, data, box part. Slides: first 5 minutes
+## The notebook
 
-## Person 2: clicks, uncertainty, failures
+Each section has the same shape: a bit of text before (what we do and why), the code, then a bit of text after (what we see in the result).
 
-- [ ] Click simulator: first click in the middle of the lesion, then in the biggest mistake, 10 clicks max
-- [ ] **Result 2: SAM vs MedSAM with clicks, and the curve of clicks needed to reach Dice 0.8**
-- [ ] Uncertainty: move the box a little 10 times and see how much the mask changes
-- [ ] **Result 3: are the uncertain masks really the bad ones?** Spearman, AUROC for Dice under 0.8, and how many bad masks we catch if the expert checks the 20% most uncertain. Compare with the confidence SAM already gives
-- [ ] Failure cases by lesion size, class and diagnosis. OSF is spread out everywhere so it will probably be hard
-- [ ] Report: clicks, uncertainty, discussion, limits. Slides: last 5 minutes
-- [ ] Bonus: small Gradio demo
+### Part 1 (Basile)
 
-## Calendar
+- [ ] **1. Setup**: the goal of the project, installs, paths, random seed
+- [ ] **2. Look at the data**: classes, number of patients, some examples, the problems in the files and how we fix them
+- [ ] **3. Lesion table and split**: one line per lesion, 60% of patients in train and 40% in test, same class balance
+- [ ] **4. Masks and metrics**: outline to mask, photos at 1024 px on the long side, then Dice, IoU and HD95 (for the border), with confidence intervals by patient
+- [ ] **5. SAM and MedSAM**: load both, save the image embeddings so the next runs are fast
+- [ ] **6. Boxes**: box made from the real mask. **Result 1: SAM vs MedSAM with a box, per class**
+- [ ] **7. Clicks**: first click in the middle of the lesion, then in the biggest mistake, 10 clicks max. **Result 2: SAM vs MedSAM with clicks, per class, and the curve of clicks needed to reach Dice 0.8**
 
-| Date | Person 1 | Person 2 |
+### Part 2 (Person 2)
+
+- [ ] **8. Uncertainty**: move the box a little 10 times and see how much the mask changes. **Result 3: are the uncertain masks really the bad ones?** Spearman, AUROC for Dice under 0.8, and how many bad masks we catch if the expert checks the 20% most uncertain. Compare with the confidence SAM already gives
+- [ ] **9. Failure cases**: by lesion size, class and diagnosis, with examples. OSF is spread out everywhere so it will probably be hard
+- [ ] **10. Fine-tuning**: train only the mask decoder on a small part of the train patients, the rest of the model stays frozen. Use the model that is best with boxes on the train patients. **Result 4: before vs after fine-tuning, on the same test lesions as Result 1**
+- [ ] **11. Demo**: small Gradio app where you draw a box and get a mask, with the uncertainty score
+- [ ] **12. Conclusion**: all the results in one table, and what it means for the expert
+
+## Report, README and slides
+
+| | Basile | Person 2 |
 |---|---|---|
-| Fri 4 | Plan and data on GitHub | Get the data |
-| Sat 5, Sun 6 | Table, split, masks, metrics. **Sunday night: both models work on 20 photos, pushed** | Click simulator on fake masks, read the SAM and MedSAM papers |
-| Mon 7, Tue 8 | All the boxes. **Tuesday night: handoff** | Plug the clicks into the 20 photos version |
-| Wed 9, Thu 10 | Write their part of the report, check Person 2's code | Run all the clicks, then the uncertainty |
-| Fri 11, Sat 12 | Final tables, how to rerun in the README | Failure cases, figures. Demo only if the rest is done |
-| Sun 13 | Put the report together, slides, rehearse | Same |
-| Mon 14 | Hand in | Same |
+| Report | Introduction, methods and results for data, boxes and clicks | Methods and results for uncertainty, failures and fine-tuning, discussion, limitations |
+| README | Install, get the data, run part 1 | Run part 2 and the demo |
+| Slides | First 5 minutes: the problem, the data, boxes and clicks | Last 5 minutes: uncertainty, fine-tuning, demo, what it means for the expert |
 
-If the handoff is late we drop the demo first, then HD95.
+We both read everything before handing it in.
 
-## Who writes which file
+## Files
 
-| File | Who |
-|---|---|
-| `oral/data.py`, `oral/metrics.py`, `oral/models.py` | Person 1, Person 2 imports them |
-| `oral/prompts.py` (clicks, moved boxes) | Person 2 |
-| `scripts/01_prepare.py`, `scripts/02_box.py` | Person 1 |
-| `scripts/03_clicks.py`, `scripts/04_uncertainty.py`, `scripts/05_figures.py` | Person 2 |
-| `tests/test_core.py` | both |
-
-Columns, so we can work at the same time without waiting:
-
+- `oral_lesions.ipynb`: all the code and the explanations
+- `requirements.txt`: the packages
 - `data/processed/lesions.csv`: lesion_id, image, group, class, diagnosis, split, x0, y0, x1, y1, area_frac (box in pixels of the 1024 photo)
 - `results/box.csv`: lesion_id, model, dice, iou, hd95, pred_iou
 - `results/clicks.csv`: lesion_id, model, n_clicks, dice, iou
 - `results/uncertainty.csv`: lesion_id, model, uncertainty, dice
+- `results/finetune.csv`: same columns as `box.csv`
+
+Every long step saves its result in a file, and loads it if the file is already there. So you can open the notebook and work on part 2 without running all of part 1 again.
 
 ## Already decided
 
@@ -62,10 +59,12 @@ Columns, so we can work at the same time without waiting:
 - Models: `facebook/sam-vit-base` and `wanglab/medsam-vit-base`, with `transformers`. Same size, so it's a fair comparison.
 - MedSAM wants the photo squashed to 1024x1024 with values from 0 to 1, like in the official script. The config on Hugging Face uses SAM's normalisation instead, don't trust it.
 - MedSAM was trained with boxes only. If it's bad with clicks that's expected, we still report it.
-- Pick settings on train, report numbers on test only.
+- Train patients are for picking settings and fine-tuning. The numbers in the report come from test patients only.
 - GPU: Colab.
 
 ## Rules
 
+- Only one person edits the notebook at a time. Two versions of a notebook are a pain to merge. Pull before you start, push when you stop.
+- Before handing in: restart the kernel and run everything from top to bottom.
 - Never commit photos or the dataset files. `.gitignore` blocks `data/raw/`.
-- One branch per task, and the other one has a quick look before merging.
+- Notebook outputs count too: clear the cells that show patient photos before committing. Tables and curves can stay.
