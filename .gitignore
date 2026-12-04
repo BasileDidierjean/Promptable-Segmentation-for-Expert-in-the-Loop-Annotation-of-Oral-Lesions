@@ -1,0 +1,9 @@
+# patient photos and annotations never go in git, they are in the data-v1 release
+data/raw/
+data/processed/
+embeddings/
+weights/
+.venv/
+__pycache__/
+*.part
+*.zip
