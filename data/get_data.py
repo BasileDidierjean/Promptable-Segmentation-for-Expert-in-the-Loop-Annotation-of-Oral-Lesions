@@ -1,13 +1,20 @@
-"""Join the image parts, check the files and unzip the photos.
+"""Get the dataset: download if needed, join the image parts, check, unzip.
 
-Put the 6 files of the data-v1 release in data/raw/ first, then run:
+Either put the 6 files of the data-v1 release in data/raw/ yourself, or set
+GH_TOKEN (a GitHub token that can read this repo) and the script downloads them.
     python data/get_data.py
 """
 import csv
 import hashlib
+import json
+import os
+import shutil
 import sys
 import zipfile
 from pathlib import Path
+from urllib.request import Request, urlopen
+
+REPO = "BasileDidierjean/Promptable-Segmentation-for-Expert-in-the-Loop-Annotation-of-Oral-Lesions"
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "raw"
@@ -22,10 +29,37 @@ def sha256(path):
     return h.hexdigest()
 
 
+def download(names):
+    """Download the missing files of the release. Needs GH_TOKEN because the repo is private."""
+    def get(url, accept):
+        req = Request(url, headers={"Accept": accept})
+        # "unredirected": the token goes to GitHub only, not to the storage server behind it
+        req.add_unredirected_header("Authorization", f"Bearer {os.environ['GH_TOKEN']}")
+        return urlopen(req)
+
+    with get(f"https://api.github.com/repos/{REPO}/releases/tags/data-v1", "application/json") as r:
+        urls = {a["name"]: a["url"] for a in json.load(r)["assets"]}
+    RAW.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        print("downloading", name)
+        tmp = RAW / (name + ".tmp")
+        with get(urls[name], "application/octet-stream") as r, open(tmp, "wb") as f:
+            shutil.copyfileobj(r, f, CHUNK)
+        tmp.rename(RAW / name)
+
+
 def main():
     images, archive = RAW / "Images", RAW / "Images.zip"
     parts = [RAW / f"Images.zip.{i}.part" for i in range(3)]
     done = images.is_dir() and len(list(images.glob("*.jpg"))) == 3000
+
+    if os.environ.get("GH_TOKEN"):
+        wanted = ["Annotation.json", "Imagewise_Data.csv", "Patientwise_Data.csv"]
+        if not done and not archive.exists():
+            wanted += [p.name for p in parts]
+        wanted = [n for n in wanted if not (RAW / n).exists()]
+        if wanted:
+            download(wanted)
 
     if not done and not archive.exists():
         missing = [p.name for p in parts if not p.exists()]

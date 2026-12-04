@@ -1,0 +1,9 @@
+torch
+transformers
+numpy
+pandas
+pillow
+opencv-python-headless
+scikit-learn
+matplotlib
+tqdm

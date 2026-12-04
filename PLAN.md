@@ -44,7 +44,7 @@ We both read everything before handing it in.
 
 - `oral_lesions.ipynb`: all the code and the explanations
 - `requirements.txt`: the packages
-- `data/processed/lesions.csv`: lesion_id, image, group, class, diagnosis, split, x0, y0, x1, y1, area_frac (box in pixels of the 1024 photo)
+- `data/processed/lesions.csv`: lesion_id, image, group, class, diagnosis, split, w, h, x0, y0, x1, y1, area_frac (photo size and box in pixels of the 1024 photo)
 - `results/box.csv`: lesion_id, model, dice, iou, hd95, pred_iou
 - `results/clicks.csv`: lesion_id, model, n_clicks, dice, iou
 - `results/uncertainty.csv`: lesion_id, model, uncertainty, dice

@@ -12,9 +12,32 @@ Course project A, 2 people.
 
 ## Where to look
 
+- [oral_lesions.ipynb](oral_lesions.ipynb): all the code, with explanations
 - [PLAN.md](PLAN.md): who does what
 - [data/README.md](data/README.md): how to get the data, the classes, and the traps in the files
 
+## How to run it
+
+### On Colab
+
+1. Make a GitHub token: Settings > Developer settings > Personal access tokens > Tokens (classic), with the `repo` box ticked. Colab needs it because the repo is private.
+2. In Colab: File > Open notebook > GitHub, tick "Include private repos" and open `oral_lesions.ipynb`.
+3. Runtime > Change runtime type > T4 GPU.
+4. Click the key icon on the left, add the token with the name `GH_TOKEN` and allow the notebook to read it.
+5. Runtime > Run all. The first cell downloads the photos (5.9 GB).
+6. At the end of part 1 you get `results.zip`. Unzip it in the repo and commit the `results` folder, Colab deletes everything when you close it.
+
+To check that it all works before the long run, write `QUICK = True` in the setup section. It only takes about 20 photos and saves in another folder.
+
+### On your own PC
+
+You need an NVIDIA card. Get the data first ([data/README.md](data/README.md)), then:
+
+```
+pip install -r requirements.txt jupyter
+jupyter notebook oral_lesions.ipynb
+```
+
 ## Status
 
-Plan and data are here. No code for the experiments yet. How to rerun everything will go here once there is something to run.
+Part 1 (data, boxes, clicks) is coded and tested on 21 photos. The full run is not done yet.

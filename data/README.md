@@ -45,6 +45,7 @@ Benign is not the same as "normal variation" in the course brief, so we keep it 
 4. `area` in the JSON is wrong almost everywhere. Compute it from the outline. `bbox` is fine.
 5. The outlines are one flat list `[x, y, x, y, ...]` and not a list of lists like normal COCO, so pycocotools won't read them as is. Draw them with PIL.
 6. The diagnosis names have typos ("Leukplakia", "OLP/ LR"). Clean them before grouping.
+7. 6 outlines are empty (one point or a line), and one is only 39 pixels. Drop them.
 
 ## Licence
 
