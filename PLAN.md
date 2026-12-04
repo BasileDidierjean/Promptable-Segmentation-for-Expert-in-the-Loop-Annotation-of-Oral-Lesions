@@ -63,7 +63,7 @@ Columns, so we can work at the same time without waiting:
 - MedSAM wants the photo squashed to 1024x1024 with values from 0 to 1, like in the official script. The config on Hugging Face uses SAM's normalisation instead, don't trust it.
 - MedSAM was trained with boxes only. If it's bad with clicks that's expected, we still report it.
 - Pick settings on train, report numbers on test only.
-- GPU: Basile's RTX 2060, or Kaggle / Colab if it's too small. Not tested yet.
+- GPU: Colab.
 
 ## Rules
 
