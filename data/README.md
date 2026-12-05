@@ -46,6 +46,7 @@ Benign is not the same as "normal variation" in the course brief, so we keep it 
 5. The outlines are one flat list `[x, y, x, y, ...]` and not a list of lists like normal COCO, so pycocotools won't read them as is. Draw them with PIL.
 6. The diagnosis names have typos ("Leukplakia", "OLP/ LR"). Clean them before grouping.
 7. 6 outlines are empty (one point or a line), and one is only 39 pixels. Drop them.
+8. `N-260-01.jpg` is cut short (the file stops at exactly 1.5 MB, the bottom 7% of the photo is missing). Pillow refuses it unless you set `ImageFile.LOAD_TRUNCATED_IMAGES = True`. The lesion is higher up, so it is still usable.
 
 ## Licence
 

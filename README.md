@@ -40,4 +40,9 @@ jupyter notebook oral_lesions.ipynb
 
 ## Status
 
-Part 1 (data, boxes, clicks) is coded and tested on 21 photos. The full run is not done yet.
+Part 1 (data, boxes, clicks) is done. The full run took 39 minutes on an RTX 2060, the results are in `results/` and the notebook shows the tables and charts.
+
+Main results on the 1,375 test lesions:
+
+- With one box, SAM is better than MedSAM for every class (Dice 0.69 against 0.53). 42% of the SAM masks are good (Dice 0.8 or more).
+- With clicks, SAM needs 4 clicks for half of the lesions, and after 10 clicks 92% are good. MedSAM stays around 50%.

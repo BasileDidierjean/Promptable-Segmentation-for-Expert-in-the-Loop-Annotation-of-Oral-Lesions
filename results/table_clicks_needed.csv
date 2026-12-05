@@ -1,0 +1,9 @@
+class,model,median clicks to Dice 0.8,never reached in 10 clicks
+benign,SAM,4,7 %
+benign,MedSAM,more than 10,51 %
+OPMD,SAM,4,9 %
+OPMD,MedSAM,more than 10,53 %
+oral cancer,SAM,2,2 %
+oral cancer,MedSAM,3,19 %
+all lesions,SAM,4,8 %
+all lesions,MedSAM,more than 10,51 %

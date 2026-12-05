@@ -12,6 +12,7 @@ import shutil
 import sys
 import zipfile
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 REPO = "BasileDidierjean/Promptable-Segmentation-for-Expert-in-the-Loop-Annotation-of-Oral-Lesions"
@@ -37,8 +38,12 @@ def download(names):
         req.add_unredirected_header("Authorization", f"Bearer {os.environ['GH_TOKEN']}")
         return urlopen(req)
 
-    with get(f"https://api.github.com/repos/{REPO}/releases/tags/data-v1", "application/json") as r:
-        urls = {a["name"]: a["url"] for a in json.load(r)["assets"]}
+    try:
+        with get(f"https://api.github.com/repos/{REPO}/releases/tags/data-v1", "application/json") as r:
+            urls = {a["name"]: a["url"] for a in json.load(r)["assets"]}
+    except HTTPError as e:
+        sys.exit(f"GitHub said {e.code}: the token in GH_TOKEN can't read this repo. "
+                 "Make a classic token with the 'repo' box ticked, and check you were added to the repo.")
     RAW.mkdir(parents=True, exist_ok=True)
     for name in names:
         print("downloading", name)
