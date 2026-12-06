@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06T10:51:52+00:00",
+  "git_commit": "d997047105070722f24e6cca8da42915261a98f4",
+  "uncommitted_changes": true,
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "numpy": "2.4.6",
+  "gpu": "Tesla T4",
+  "models": {
+    "SAM": "facebook/sam-vit-base",
+    "MedSAM": "wanglab/medsam-vit-base"
+  },
+  "seed": 0,
+  "quick": false,
+  "file": "uncertainty.csv",
+  "n_perturb": 10,
+  "jitter": 0.1,
+  "bad_dice": 0.8,
+  "perturbation": "each box side moved by uniform(-jitter, +jitter) * box width or height, clipped to the photo, rng = default_rng([SEED, lesion_id])",
+  "score": "1 - mean pairwise IoU of the masks from the moved boxes, two empty masks = IoU 1"
+}
