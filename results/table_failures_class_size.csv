@@ -1,0 +1,25 @@
+class,size,model,lesions,patients,box fails,clicks fail
+benign,under 1%,SAM,234,61,66 % (56 to 75),8 % (4 to 11)
+benign,under 1%,MedSAM,234,61,89 % (83 to 93),61 % (54 to 66)
+benign,1 to 3%,SAM,120,54,59 % (49 to 69),8 % (2 to 14)
+benign,1 to 3%,MedSAM,120,54,98 % (96 to 100),42 % (33 to 51)
+benign,3 to 10%,SAM,105,45,50 % (40 to 61),10 % (4 to 16)
+benign,3 to 10%,MedSAM,105,45,80 % (68 to 91),48 % (38 to 58)
+benign,10% or more,SAM,63,35,32 % (18 to 47),0 % (0 to 0)
+benign,10% or more,MedSAM,63,35,54 % (38 to 68),37 % (22 to 51)
+OPMD,under 1%,SAM,216,62,75 % (67 to 81),12 % (8 to 18)
+OPMD,under 1%,MedSAM,216,62,93 % (90 to 95),63 % (54 to 71)
+OPMD,1 to 3%,SAM,198,74,76 % (68 to 83),13 % (8 to 19)
+OPMD,1 to 3%,MedSAM,198,74,96 % (93 to 99),54 % (44 to 62)
+OPMD,3 to 10%,SAM,153,73,62 % (51 to 72),12 % (7 to 17)
+OPMD,3 to 10%,MedSAM,153,73,90 % (84 to 95),55 % (44 to 64)
+OPMD,10% or more,SAM,239,61,37 % (30 to 45),2 % (0 to 4)
+OPMD,10% or more,MedSAM,239,61,72 % (66 to 78),41 % (35 to 48)
+oral cancer,under 1%,SAM,5,4,too few,too few
+oral cancer,under 1%,MedSAM,5,4,too few,too few
+oral cancer,1 to 3%,SAM,13,11,too few,too few
+oral cancer,1 to 3%,MedSAM,13,11,too few,too few
+oral cancer,3 to 10%,SAM,24,12,33 % (14 to 60),4 % (0 to 17)
+oral cancer,3 to 10%,MedSAM,24,12,58 % (39 to 82),29 % (14 to 50)
+oral cancer,10% or more,SAM,5,4,too few,too few
+oral cancer,10% or more,MedSAM,5,4,too few,too few

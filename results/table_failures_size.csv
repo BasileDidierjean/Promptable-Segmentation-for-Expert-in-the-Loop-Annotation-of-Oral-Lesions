@@ -1,0 +1,9 @@
+size,model,lesions,patients,box fails,clicks fail
+under 1%,SAM,455,126,70 % (63 to 75),10 % (7 to 13)
+under 1%,MedSAM,455,126,90 % (87 to 93),62 % (56 to 67)
+1 to 3%,SAM,331,138,67 % (61 to 74),11 % (7 to 15)
+1 to 3%,MedSAM,331,138,96 % (94 to 98),47 % (41 to 53)
+3 to 10%,SAM,282,127,55 % (48 to 62),10 % (7 to 14)
+3 to 10%,MedSAM,282,127,84 % (77 to 89),50 % (42 to 57)
+10% or more,SAM,307,100,36 % (29 to 42),1 % (0 to 3)
+10% or more,MedSAM,307,100,68 % (62 to 73),40 % (33 to 46)

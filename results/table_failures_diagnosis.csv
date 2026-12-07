@@ -1,0 +1,17 @@
+class,diagnosis,model,lesions,patients,box fails,clicks fail
+benign,VBD,SAM,209,19,62 % (54 to 71),4 % (2 to 7)
+benign,VBD,MedSAM,209,19,87 % (83 to 94),50 % (43 to 60)
+benign,candidiasis,SAM,67,10,54 % (35 to 71),13 % (6 to 24)
+benign,candidiasis,MedSAM,67,10,93 % (80 to 99),58 % (45 to 74)
+benign,other benign,SAM,246,89,53 % (45 to 61),8 % (4 to 12)
+benign,other benign,MedSAM,246,89,81 % (75 to 87),49 % (41 to 57)
+OPMD,OLP,SAM,402,50,72 % (65 to 78),12 % (8 to 18)
+OPMD,OLP,MedSAM,402,50,93 % (90 to 95),59 % (51 to 67)
+OPMD,OSF,SAM,296,49,42 % (36 to 49),4 % (2 to 7)
+OPMD,OSF,MedSAM,296,49,76 % (70 to 81),42 % (36 to 48)
+OPMD,erythroplakia,SAM,5,4,too few,too few
+OPMD,erythroplakia,MedSAM,5,4,too few,too few
+OPMD,leukoplakia,SAM,103,30,76 % (66 to 84),12 % (6 to 21)
+OPMD,leukoplakia,MedSAM,103,30,95 % (89 to 99),60 % (48 to 67)
+oral cancer,oral cancer,SAM,47,24,28 % (12 to 45),2 % (0 to 8)
+oral cancer,oral cancer,MedSAM,47,24,62 % (48 to 79),19 % (9 to 32)

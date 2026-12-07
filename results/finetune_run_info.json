@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07T16:54:53+00:00",
+  "git_commit": "c6f432833bb15baada60f7c84370ec23abb89608",
+  "uncommitted_changes": true,
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "numpy": "2.4.6",
+  "gpu": "Tesla T4",
+  "models": {
+    "SAM": "facebook/sam-vit-base",
+    "MedSAM": "wanglab/medsam-vit-base"
+  },
+  "seed": 0,
+  "quick": false,
+  "file": "finetune.csv",
+  "base_model": "facebook/sam-vit-base",
+  "trained": "mask decoder only",
+  "epochs": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "box_jitter": 0.1,
+  "loss": "dice + bce + (pred_iou - real iou)^2",
+  "batch": "one photo per step",
+  "learn_patients": 299,
+  "validation_patients": 75,
+  "best_epoch": 5,
+  "best_validation_dice": 0.8324618754094032,
+  "weights": "weights/sam_mask_decoder_finetuned.pt"
+}
