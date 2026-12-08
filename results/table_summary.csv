@@ -1,0 +1,10 @@
+result,model,test lesions,mean Dice (95% interval),good masks (Dice 0.8 or more),other
+"1. one exact box, no training",SAM,1375,0.694 (0.675 to 0.713),42 %,HD95 53.1 (47.8 to 59.3) px
+"1. one exact box, no training",MedSAM,1375,0.529 (0.510 to 0.547),15 %,HD95 71.6 (66.7 to 76.9) px
+"2. up to 10 simulated (oracle) clicks, no training",SAM,1375,0.887 (0.882 to 0.893),92 % reached within 10 clicks,median clicks to Dice 0.8: 4
+"2. up to 10 simulated (oracle) clicks, no training",MedSAM,1375,0.684 (0.671 to 0.697),49 % reached within 10 clicks,median clicks to Dice 0.8: more than 10
+"4. one exact box, decoder fine-tuned (fixed settings)",SAM,1375,0.811 (0.801 to 0.822),65 %,vs no training: +0.117 (+0.103 to +0.132)
+"4b. same, settings chosen on validation, mean of 3 seeds",SAM,1375,0.829 (0.820 to 0.838),70 %,vs no training: +0.135 (+0.121 to +0.150); seeds differ by 0.005
+3. finding the bad masks (AUROC for Dice under 0.8),"SAM, no training",1375,,,1 - pred_iou: 0.83 (0.81 to 0.86) | U: 0.68 (0.65 to 0.72)
+3. finding the bad masks (AUROC for Dice under 0.8),"MedSAM, no training",1375,,,1 - pred_iou: 0.74 (0.69 to 0.79) | U: 0.73 (0.70 to 0.77)
+3. finding the bad masks (AUROC for Dice under 0.8),"SAM fine-tuned (4b, first seed)",1375,,,1 - pred_iou: 0.78 (0.75 to 0.81) | U: 0.76 (0.73 to 0.79)
